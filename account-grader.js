@@ -1632,7 +1632,7 @@ function getGradeColor(grade) {
         metrics.cost_micros,
         metrics.conversions
       FROM ad_group
-      WHERE segments.date DURING ${dateRange.start},${dateRange.end}
+      WHERE segments.date BETWEEN ${dateRange.start} AND ${dateRange.end}
     `;
     
     const report = AdsApp.report(query);
@@ -2786,7 +2786,7 @@ function getGradeColor(grade) {
         metrics.conversions,
         metrics.conversions_value
       FROM campaign
-      WHERE segments.date DURING ${dateRange.start},${dateRange.end}`;
+      WHERE segments.date BETWEEN ${dateRange.start} AND ${dateRange.end}`;
     
     const report = AdsApp.report(query);
     const rows = report.rows();
